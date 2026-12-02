@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderWidget, widgetState } from '@kiosko/sdk/testing';
+import { createCanvas } from '@napi-rs/canvas';
+import * as kit from '@loksly/lcd-canvas-kit';
+import { localize } from '@kiosko/sdk';
+import { drawTemps } from './temps.ts';
 import { camera } from './camera.ts';
 import { demoStatus } from './demo.ts';
 import { job } from './job.ts';
@@ -83,5 +87,56 @@ test('every layout fits its box, at the sizes panels have', () => {
         assert.equal(r.outside, 0, `${size.w}x${size.h} ${locale}`);
       }
     }
+  }
+});
+
+test('the temperatures are never cut: shorter (no reached targets, icons, the nozzle alone) as the width asks, in every language', () => {
+  const heatingUp = real({ phase: 'preparing', nozzle: { now: 182, target: 240 }, bed: { now: 61, target: 80 }, job: { name: 'gear', progress: 0, layers: 231, leftMs: 196 * MIN } });
+  const seen = new Set<string>();
+  for (const w of [150, 170, 200, 240, 280, 320, 360, 420, 480, 600]) {
+    for (const h of [300, 480]) {
+      for (const locale of ['en', 'es', 'de', 'zh-Hant', 'zh-Hans']) {
+        for (const [d, picture] of [demoStatus(now, locale), heatingUp].flatMap((x) => [[x, 'model'], [x, 'none']] as const)) {
+          const texts = renderWidget(job, { now, size: { w, h }, locale, options: { picture }, sources: { [STATUS]: d }, data: {} }).texts;
+          for (const t of texts.filter((x) => x.includes('°C'))) {
+            assert.ok(!t.includes('…'), `${w}x${h} ${locale}: ${t}`);
+            seen.add(t);
+          }
+        }
+      }
+    }
+  }
+  // The steps were all taken somewhere: the targets, the reached ones dropped, the nozzle alone (after an icon).
+  assert.ok(seen.has('Nozzle 240/240 °C'), [...seen].join(' | '));
+  assert.ok(seen.has('Nozzle 240 °C'), [...seen].join(' | '));
+  assert.ok(seen.has('182/240 °C') || seen.has('240 °C'), [...seen].join(' | '));
+  assert.ok([...seen].some((t) => /^Düse \d+/.test(t)) && [...seen].some((t) => /^噴嘴 \d+/.test(t)) && [...seen].some((t) => /^喷嘴 \d+/.test(t)));
+  // What the 480 px square showed cut before.
+  const square = renderWidget(job, { now, size: { w: 480, h: 480 }, locale: 'en', options: { picture: 'none' }, sources: { [STATUS]: sample }, data: {} }).texts.filter((x) => x.includes('°C'));
+  assert.ok(square.length > 0 && square.every((t) => !t.includes('…')), square.join(' | '));
+});
+
+test('the steps of the temperatures line, narrower and narrower: targets, reached ones dropped, no targets, icons, the nozzle alone, nothing', () => {
+  const g = createCanvas(800, 40).getContext('2d');
+  for (const locale of ['en', 'es', 'de', 'zh-Hant', 'zh-Hans']) {
+    const drawn: string[][] = [];
+    const ctx = { t: (x: Parameters<typeof localize>[0]) => localize(x, locale), kit: { ...kit, drawTracked: (gg: never, text: string, x: number, y: number, f: never) => (drawn.at(-1)!.push(text), kit.drawTracked(gg, text, x, y, f)) } } as never;
+    let last = '';
+    const steps: string[] = [];
+    for (let w = 600; w >= 20; w -= 2) {
+      drawn.push([]);
+      const ok = drawTemps(g as never, ctx, { now: 239.6, target: 240 }, { now: 61, target: 80 }, 0, 30, w, { size: 22, family: 'sans-serif', color: '#fff' });
+      const line = ok ? drawn.at(-1)!.filter((t) => t.trim() && t.trim() !== '·').join(' / ') : '';
+      assert.ok(!line.includes('…'), `${locale} ${w}: ${line}`);
+      if (line !== last) steps.push((last = line));
+    }
+    assert.equal(steps.length, 7, `${locale}: ${steps.join(' → ')}`);
+    assert.match(steps[0]!, /240\/240 °C .*61\/80 °C/);
+    assert.match(steps[1]!, /240 °C .*61\/80 °C/, 'the nozzle at its target loses it, the bed still heating keeps it');
+    assert.match(steps[2]!, /240 °C .*61 °C/);
+    assert.equal(steps[3], '240 °C / 61/80 °C', 'icons instead of words');
+    assert.equal(steps[4], '240 °C / 61 °C');
+    assert.equal(steps[5], '240 °C', 'the nozzle alone');
+    assert.equal(steps.at(-1), '', 'nothing when not even the nozzle fits, rather than cut');
   }
 });

@@ -63,9 +63,6 @@ export function percent(locale: string, p: number, done = false): string {
   }
 }
 
-/** `215/215 °C`, or `24 °C` with the heater off. */
-export const tempText = (t: Temp) => (t.target > 0 ? `${Math.round(t.now)}/${Math.round(t.target)} °C` : `${Math.round(t.now)} °C`);
-
 /** A heater still on its way to its target. */
 export const heating = (t: Temp | undefined) => !!t && t.target > 0 && t.now < t.target - 3;
 

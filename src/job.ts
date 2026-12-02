@@ -12,9 +12,10 @@
  */
 import { defineWidget, drawEmpty, t, type Canvas, type Graphics, type Image } from '@kiosko/sdk';
 import { demoCamera, demoModel, demoStatus } from './demo.ts';
-import { clamp, clipped, drawBar, drawMessage, drawModelOutline, drawPicture, fitText, heating, lineHeight, MIN_PX, percent, phaseColor, tempText, type Box, type Ctx } from './draw.ts';
+import { clamp, clipped, drawBar, drawMessage, drawModelOutline, drawPicture, fitText, heating, lineHeight, MIN_PX, percent, phaseColor, type Box, type Ctx } from './draw.ts';
 import { L } from './i18n.ts';
-import { BED, DONE_AT, fill, FREE, HEATING, IS_OFF, LAYER, LAYERS, LEFT, NOZZLE, PHASE, SET_UP, TAKE_OFF, TOOK } from './labels.ts';
+import { DONE_AT, fill, FREE, HEATING, IS_OFF, LAYER, LAYERS, LEFT, PHASE, SET_UP, TAKE_OFF, TOOK } from './labels.ts';
+import { drawTemps } from './temps.ts';
 import { loadSnapshot, loadThumb } from './pictures.ts';
 import { STATUS } from './source.ts';
 import { ACTIVE, ENDED, type Phase, type PrinterData } from './types.ts';
@@ -85,7 +86,9 @@ function wordsOf(ctx: Ctx, d: PrinterData) {
     phaseWord,
     status: [phaseWord, detail].filter(Boolean).join(' · '),
     // Under the bar: what to do, or the printer's words, or the temperatures.
-    foot: done ? ctx.t(TAKE_OFF) : (phase === 'failed' || phase === 'paused' || phase === 'error') && d.message ? d.message : o.showTemps ? [d.nozzle && `${ctx.t(NOZZLE)} ${tempText(d.nozzle)}`, d.bed && `${ctx.t(BED)} ${tempText(d.bed)}`].filter(Boolean).join('   ') : '',
+    foot: done ? ctx.t(TAKE_OFF) : (phase === 'failed' || phase === 'paused' || phase === 'error') && d.message ? d.message : '',
+    // Else the temperatures, written as short as the width asks (temps.ts).
+    temps: !done && !((phase === 'failed' || phase === 'paused' || phase === 'error') && d.message) && o.showTemps && !!(d.nozzle || d.bed),
     times: done ? (job?.elapsedMs ? [fill(ctx.t, TOOK, { d: fmt.duration(job.elapsedMs) })] : []) : isActive(phase) && left !== undefined ? [fill(ctx.t, LEFT, { d: fmt.duration(left, { round: 'up' }) }), fill(ctx.t, DONE_AT, { t: fmt.time(ctx.now + left) })] : [],
     pct: job ? percent(ctx.locale, done ? 1 : (job.progress ?? 0), done) : '',
   };
@@ -193,7 +196,7 @@ function paint(g: Graphics, ctx: Ctx, d: PrinterData): void {
   if (pic) drawPic(g, ctx, d, pic);
 
   // The words, from the most to the least needed; the size is the largest at which they fit.
-  const { name, done, progress, status: statusText, foot: footText, times: timeLines, pct } = wordsOf(ctx, d);
+  const { name, done, progress, status: statusText, foot: footText, temps, times: timeLines, pct } = wordsOf(ctx, d);
 
   const plan = (s: number, keep: { kicker: boolean; status: boolean; foot: boolean }): Row[] => {
     const rows: Row[] = [];
@@ -245,6 +248,9 @@ function paint(g: Graphics, ctx: Ctx, d: PrinterData): void {
     if (keep.foot && footText) {
       const ff = { size: Math.max(MIN_PX, Math.round(s * 0.88)), family: theme.fonts.sans, color: done ? c.ok : phase === 'failed' || phase === 'error' ? c.alert : c.inkDim };
       rows.push({ h: lineHeight(ctx, ff.size), draw: (y) => kit.drawTracked(g, kit.truncate(g, footText, info.w, ff), info.x, y + ff.size, ff) });
+    } else if (keep.foot && temps) {
+      const ff = { size: Math.max(MIN_PX, Math.round(s * 0.88)), family: theme.fonts.sans, color: c.inkDim };
+      rows.push({ h: lineHeight(ctx, ff.size), draw: (y) => void drawTemps(g, ctx, d.nozzle, d.bed, info.x, y + ff.size, info.w, ff) });
     }
     return rows;
   };
