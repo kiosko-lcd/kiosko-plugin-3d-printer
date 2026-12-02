@@ -1,0 +1,50 @@
+accessControl:
+  salt: kioskotestsaltkioskotestsalt1234
+appearance:
+  name: Kiosko test
+plugins:
+  announcements:
+    _config_version: 1
+    enabled: false
+  classicwebcam:
+    _config_version: 1
+    snapshot: http://127.0.0.1:8080/?action=snapshot
+  discovery:
+    upnpUuid: 09f43b2c-7bbf-464a-bbc5-1fd11eb18aaa
+  errortracking:
+    unique_id: 3cd2b653-a268-4460-b2f1-e8ce89cc355a
+  gcodeviewer:
+    _config_version: 1
+  serial_connector:
+    _config_version: 3
+  softwareupdate:
+    _config_version: 10
+  tracking:
+    enabled: false
+    unique_id: 1416e701-17ba-43ed-8712-9e1da694bf89
+  virtual_printer:
+    _config_version: 1
+    enabled: true
+    okAfterResend: true
+    simulateReset: false
+printerConnection:
+  autoconnect: true
+  preferred:
+    parameters:
+      baudrate: 115200
+      port: VIRTUAL
+printerProfiles:
+  default: _default
+server:
+  firstRun: false
+  onlineCheck:
+    enabled: false
+  pluginBlocklist:
+    enabled: false
+  secretKey: fec5fbe5069f67c0cdd1eff3fe1c41fe44ad53bf48654771d0d6a241fb915931
+  seenWizards:
+    backup: null
+    corewizard: 4
+    tracking: null
+webcam:
+  webcamEnabled: true
