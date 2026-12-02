@@ -1,0 +1,4 @@
+{
+ "status": 409,
+ "body": "{\n  \"error\": \"Printer is not operational\"\n}\n"
+}

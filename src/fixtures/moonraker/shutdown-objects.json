@@ -1,0 +1,4 @@
+{
+ "status": 200,
+ "body": "{\"result\":{\"eventtime\":116229.90164119,\"status\":{\"print_stats\":{\"filename\":\"bad_part.gcode\",\"total_duration\":1.6589130819920683,\"print_duration\":0.0,\"filament_used\":0.0,\"state\":\"error\",\"message\":\"Error evaluating 'gcode_macro FAIL_LIKE_A_HEATER:gcode': gcode.CommandError: Heater extruder not heating at expected rate\\n\",\"info\":{\"total_layer\":30,\"current_layer\":6}},\"virtual_sdcard\":{\"file_path\":\"/opt/printer_data/gcodes/bad_part.gcode\",\"progress\":0.28818235564606187,\"is_active\":false,\"file_position\":87740,\"file_size\":304460},\"display_status\":{\"progress\":0.17,\"message\":null},\"extruder\":{},\"heater_bed\":{},\"webhooks\":{\"state\":\"shutdown\",\"state_message\":\"Shutdown due to webhooks request\\nOnce the underlying issue is corrected, use the\\n\\\"FIRMWARE_RESTART\\\" command to reset the firmware, reload the\\nconfig, and restart the host software.\\nPrinter is shutdown\\n\"}}}}"
+}

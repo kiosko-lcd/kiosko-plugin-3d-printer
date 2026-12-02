@@ -1,0 +1,4 @@
+{
+ "status": 200,
+ "body": "{\n  \"error\": null,\n  \"job\": {\n    \"estimatedPrintTime\": null,\n    \"filament\": null,\n    \"file\": {\n      \"date\": null,\n      \"display\": null,\n      \"name\": null,\n      \"origin\": null,\n      \"path\": null,\n      \"size\": null,\n      \"upload\": null\n    },\n    \"lastPrintTime\": null,\n    \"user\": null\n  },\n  \"progress\": {\n    \"completion\": null,\n    \"filepos\": null,\n    \"printTime\": null,\n    \"printTimeLeft\": null,\n    \"printTimeLeftOrigin\": null\n  },\n  \"state\": \"Operational\"\n}\n"
+}

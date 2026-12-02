@@ -1,0 +1,4 @@
+{
+ "status": 200,
+ "body": "{\"result\":{\"eventtime\":116181.260714152,\"status\":{\"print_stats\":{\"filename\":\"gearbox_housing.gcode\",\"total_duration\":9.271773512999061,\"print_duration\":0.0,\"filament_used\":0.0,\"state\":\"printing\",\"message\":\"\",\"info\":{\"total_layer\":30,\"current_layer\":7}},\"virtual_sdcard\":{\"file_path\":\"/opt/printer_data/gcodes/gearbox_housing.gcode\",\"progress\":0.3166212874132512,\"is_active\":true,\"file_position\":96402,\"file_size\":304471},\"display_status\":{\"progress\":0.2,\"message\":null},\"extruder\":{},\"heater_bed\":{},\"webhooks\":{\"state\":\"ready\",\"state_message\":\"Printer is ready\"}}}}"
+}

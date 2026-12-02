@@ -1,0 +1,4 @@
+{
+ "status": 200,
+ "body": "{\"result\":{\"eventtime\":116226.391754591,\"status\":{\"print_stats\":{\"filename\":\"test_cube.gcode\",\"total_duration\":6.808448866009712,\"print_duration\":0.0,\"filament_used\":0.0,\"state\":\"cancelled\",\"message\":\"\",\"info\":{\"total_layer\":30,\"current_layer\":5}},\"virtual_sdcard\":{\"file_path\":null,\"progress\":0.0,\"is_active\":false,\"file_position\":0,\"file_size\":0},\"display_status\":{\"progress\":0.13,\"message\":null},\"extruder\":{},\"heater_bed\":{},\"webhooks\":{\"state\":\"ready\",\"state_message\":\"Printer is ready\"}}}}"
+}

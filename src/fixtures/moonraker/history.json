@@ -1,0 +1,5 @@
+{
+ "status": 200,
+ "body": "{\"result\": {\"count\": 1, \"jobs\": [{\"job_id\": \"000001\", \"user\": \"_TRUSTED_USER_\", \"filename\": \"gearbox_housing.gcode\", \"exists\": true, \"status\": \"completed\", \"start_time\": 1796227229.15, \"end_time\": 1796227273.45, \"print_duration\": 0.0, \"total_duration\": 44.3, \"filament_used\": 0.0, \"metadata\": {\"size\": 304471, \"slicer\": \"PrusaSlicer\", \"estimated_time\": 60, \"layer_count\": 30}, \"auxiliary_data\": []}]}}",
+ "note": "Built from Moonraker's documented answer to /server/history/list: the history of the test setup stayed empty."
+}

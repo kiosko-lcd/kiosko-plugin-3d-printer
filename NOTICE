@@ -1,0 +1,17 @@
+kiosko-plugin-3d-printer
+Copyright (c) Loksly. MIT licence (see LICENSE).
+
+It talks to Moonraker (https://github.com/Arksine/moonraker), OctoPrint
+(https://octoprint.org) and Bambu Lab printers' local MQTT broker over the
+network; it contains no code of theirs. The MQTT client is its own, of
+MQTT 3.1.1 as the OASIS standard describes it.
+
+The test fixtures in src/fixtures are answers of real servers, recorded
+with scripts/capture-octoprint.ts and scripts/capture-moonraker.ts from the
+containers scripts/e2e.sh starts (OctoPrint 2.0.2 with its virtual printer;
+Klipper v0.14 and Moonraker from prind's images, with Klipper's
+Linux-process MCU): a test print of a model drawn by this plugin, nothing
+of anyone's. Two are written by hand, in the documented shape: Moonraker's
+job history (moonraker/history.json; the test setup's stayed empty) and a
+Bambu Lab printer's full report (bambu/pushall.json, as the community has
+documented them from P1 and X1 printers).

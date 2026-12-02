@@ -1,0 +1,4 @@
+{
+ "status": 200,
+ "body": "{\n  \"state\": {\n    \"error\": \"\",\n    \"flags\": {\n      \"cancelling\": false,\n      \"closedOrError\": false,\n      \"error\": false,\n      \"finishing\": false,\n      \"operational\": true,\n      \"paused\": false,\n      \"pausing\": false,\n      \"printing\": false,\n      \"ready\": true,\n      \"resuming\": false,\n      \"sdReady\": true\n    },\n    \"text\": \"Operational\"\n  },\n  \"temperature\": {\n    \"bed\": {\n      \"actual\": 60.0,\n      \"offset\": 0,\n      \"target\": 0.0\n    },\n    \"tool0\": {\n      \"actual\": 210.0,\n      \"offset\": 0,\n      \"target\": 0.0\n    }\n  }\n}\n"
+}

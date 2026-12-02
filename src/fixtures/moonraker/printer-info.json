@@ -1,0 +1,4 @@
+{
+ "status": 200,
+ "body": "{\"result\":{\"state\":\"ready\",\"state_message\":\"Printer is ready\",\"hostname\":\"93dd7baa3047\",\"klipper_path\":\"/opt/klipper\",\"python_path\":\"/opt/venv/bin/python\",\"process_id\":1,\"user_id\":0,\"group_id\":0,\"log_file\":\"printer_data/logs/klippy.log\",\"config_file\":\"printer_data/config/printer.cfg\",\"software_version\":\"v0.14.0-7-ge6c3e65fd-prind\",\"cpu_info\":\"16 core 11th Gen Intel(R) Core(TM) i9-11900KB @ 3.30GHz\"}}"
+}

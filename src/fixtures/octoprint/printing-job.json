@@ -1,0 +1,4 @@
+{
+ "status": 200,
+ "body": "{\n  \"error\": null,\n  \"job\": {\n    \"estimatedPrintTime\": null,\n    \"filament\": null,\n    \"file\": {\n      \"date\": 1796226579,\n      \"display\": \"gearbox_housing.gcode\",\n      \"name\": \"gearbox_housing.gcode\",\n      \"origin\": \"local\",\n      \"path\": \"gearbox_housing.gcode\",\n      \"size\": 1087936,\n      \"upload\": false\n    },\n    \"lastPrintTime\": null,\n    \"user\": \"admin\"\n  },\n  \"progress\": {\n    \"completion\": 20.87475733866698,\n    \"filepos\": 227104,\n    \"printTime\": 30,\n    \"printTimeLeft\": null,\n    \"printTimeLeftOrigin\": \"linear\"\n  },\n  \"state\": \"Printing\"\n}\n"
+}

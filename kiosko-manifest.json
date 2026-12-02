@@ -1,0 +1,572 @@
+{
+  "manifest": 1,
+  "id": "3d-printer",
+  "package": "kiosko-plugin-3d-printer",
+  "name": {
+    "en": "3D printer",
+    "es": "Impresora 3D",
+    "de": "3D-Drucker",
+    "zh-Hans": "3D 打印机",
+    "zh-Hant": "3D 印表機"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Your 3D printer on the panel: the print going on with its model, progress, time left and when it will be done, the layer and the temperatures, and the webcam. A full-screen alert when a print fails, and a reminder to take the part off when it is done. Klipper (Moonraker: Mainsail, Fluidd), OctoPrint and Bambu Lab in LAN mode, on your network, no cloud.",
+    "es": "Tu impresora 3D en el panel: la impresión en curso con su modelo, el progreso, cuánto queda y a qué hora termina, la capa y las temperaturas, y la cámara. Una alerta a pantalla completa si una impresión falla, y un aviso para retirar la pieza cuando termina. Klipper (Moonraker: Mainsail, Fluidd), OctoPrint y Bambu Lab en modo LAN, en tu red, sin nube.",
+    "de": "Dein 3D-Drucker auf dem Panel: der laufende Druck mit Modell, Fortschritt, Restzeit und Fertigstellungszeit, Schicht und Temperaturen, und die Webcam. Ein Vollbild-Alarm, wenn ein Druck fehlschlägt, und eine Erinnerung, das Teil abzunehmen, wenn er fertig ist. Klipper (Moonraker: Mainsail, Fluidd), OctoPrint und Bambu Lab im LAN-Modus, in deinem Netz, ohne Cloud.",
+    "zh-Hans": "3D 打印机上副屏：正在进行的打印，包括模型、进度、剩余时间与完成时刻、当前层和温度，以及摄像头画面。打印失败时全屏提醒，打印完成后提醒你取下模型。支持 Klipper（Moonraker：Mainsail、Fluidd）、OctoPrint 和局域网模式的 Bambu Lab，全部在局域网内，不经过云端。",
+    "zh-Hant": "3D 印表機上面板：正在進行的列印，包括模型、進度、剩餘時間與完成時刻、目前層數和溫度，以及攝影機畫面。列印失敗時全螢幕提醒，列印完成後提醒你取下模型。支援 Klipper（Moonraker：Mainsail、Fluidd）、OctoPrint 和區域網路模式的 Bambu Lab，全部在區域網路內，不經過雲端。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-3d-printer#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-3d-printer",
+  "icon": "printer",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "system"
+  ],
+  "tags": [
+    "3d printer",
+    "klipper",
+    "moonraker",
+    "octoprint",
+    "bambu lab",
+    "maker",
+    "webcam",
+    "camera"
+  ],
+  "permissions": {
+    "network": [
+      "user"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "3d-printer/status: url",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "3d-printer/status: apiKey",
+      "risk": [],
+      "secret": true
+    },
+    {
+      "path": "3d-printer/status: accessCode",
+      "risk": [],
+      "secret": true
+    },
+    {
+      "path": "3d-printer/status: camera",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    }
+  ],
+  "requires": [],
+  "optional": [],
+  "widgets": [
+    {
+      "type": "3d-printer/job",
+      "name": {
+        "en": "Print",
+        "es": "Impresión",
+        "de": "Druck",
+        "zh-Hans": "打印任务",
+        "zh-Hant": "列印工作"
+      },
+      "description": {
+        "en": "The print going on: the model, how far it is, how long is left and when it will be done, the layer and the temperatures. Finished, failed or paused, it takes its tile over until you see to it; free, it gives its turn to the tile's other widgets.",
+        "es": "La impresión en curso: el modelo, por dónde va, cuánto queda y a qué hora termina, la capa y las temperaturas. Terminada, fallida o en pausa, se queda con su hueco hasta que la atiendas; libre, cede el turno a los demás widgets de la tesela.",
+        "de": "Der laufende Druck: das Modell, wie weit er ist, wie lange es noch dauert und wann er fertig ist, die Schicht und die Temperaturen. Fertig, fehlgeschlagen oder pausiert, übernimmt er seine Kachel, bis du dich darum kümmerst; frei, lässt er den anderen Widgets der Kachel den Vortritt.",
+        "zh-Hans": "正在进行的打印：模型、进度、剩余时间和完成时刻、当前层和温度。打印完成、失败或暂停时，会一直占用格子直到你处理；打印机空闲时，把格子让给其他小组件。",
+        "zh-Hant": "正在進行的列印：模型、進度、剩餘時間與完成時刻、目前層數和溫度。列印完成、失敗或暫停時，會一直佔用方格直到你處理；印表機閒置時，把方格讓給其他小工具。"
+      },
+      "icon": "printer",
+      "category": "system",
+      "tags": [
+        "3d printer",
+        "klipper",
+        "moonraker",
+        "octoprint",
+        "bambu lab",
+        "maker"
+      ],
+      "size": {
+        "min": {
+          "w": 160,
+          "h": 70
+        },
+        "preferred": {
+          "w": 600,
+          "h": 300
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "3d-printer/status"
+      ],
+      "options": {
+        "default": {
+          "picture": "model",
+          "showTemps": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "picture": {
+            "title": "Picture",
+            "description": "The slicer's thumbnail needs a slicer that writes them into the G-code (PrusaSlicer, OrcaSlicer, Cura, SuperSlicer), and on OctoPrint a plugin that reads them.",
+            "default": "model",
+            "x-ui": {
+              "label": {
+                "en": "Picture",
+                "es": "Imagen",
+                "de": "Bild",
+                "zh-Hans": "图片",
+                "zh-Hant": "圖片"
+              },
+              "help": {
+                "en": "The slicer's thumbnail needs a slicer that writes them into the G-code (PrusaSlicer, OrcaSlicer, Cura, SuperSlicer), and on OctoPrint a plugin that reads them.",
+                "es": "La miniatura necesita un laminador que la escriba en el G-code (PrusaSlicer, OrcaSlicer, Cura, SuperSlicer) y, en OctoPrint, un plugin que la lea.",
+                "de": "Das Vorschaubild braucht einen Slicer, der es in den G-Code schreibt (PrusaSlicer, OrcaSlicer, Cura, SuperSlicer), und bei OctoPrint ein Plugin, das es liest.",
+                "zh-Hans": "缩略图需要切片软件把它写进 G-code（PrusaSlicer、OrcaSlicer、Cura、SuperSlicer），OctoPrint 还需要一个读取它的插件。",
+                "zh-Hant": "縮圖需要切片軟體把它寫進 G-code（PrusaSlicer、OrcaSlicer、Cura、SuperSlicer），OctoPrint 還需要一個讀取它的外掛。"
+              },
+              "labels": {
+                "model": {
+                  "en": "The model (the slicer's thumbnail, else the camera)",
+                  "es": "El modelo (la miniatura del laminador o, si no, la cámara)",
+                  "de": "Das Modell (Vorschaubild des Slicers, sonst die Kamera)",
+                  "zh-Hans": "模型（切片软件的缩略图，没有则用摄像头）",
+                  "zh-Hant": "模型（切片軟體的縮圖，沒有則用攝影機）"
+                },
+                "camera": {
+                  "en": "The camera",
+                  "es": "La cámara",
+                  "de": "Die Kamera",
+                  "zh-Hans": "摄像头",
+                  "zh-Hant": "攝影機"
+                },
+                "none": {
+                  "en": "None",
+                  "es": "Ninguna",
+                  "de": "Keines",
+                  "zh-Hans": "不显示",
+                  "zh-Hant": "不顯示"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "model",
+              "camera",
+              "none"
+            ]
+          },
+          "showTemps": {
+            "title": "Show the temperatures",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show the temperatures",
+                "es": "Mostrar las temperaturas",
+                "de": "Temperaturen anzeigen",
+                "zh-Hans": "显示温度",
+                "zh-Hant": "顯示溫度"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/job.png",
+      "animated": true,
+      "urgent": true
+    },
+    {
+      "type": "3d-printer/camera",
+      "name": {
+        "en": "Printer camera",
+        "es": "Cámara de la impresora",
+        "de": "Druckerkamera",
+        "zh-Hans": "打印机摄像头",
+        "zh-Hant": "印表機攝影機"
+      },
+      "description": {
+        "en": "The printer's webcam, a picture every few seconds while it prints, with how far the print is and how long is left. The camera Moonraker or OctoPrint have set up, or any address that answers with a JPEG.",
+        "es": "La cámara de la impresora, una foto cada pocos segundos mientras imprime, con por dónde va la impresión y cuánto queda. La cámara que tengan configurada Moonraker u OctoPrint, o cualquier dirección que responda con un JPEG.",
+        "de": "Die Webcam des Druckers, alle paar Sekunden ein Bild während des Drucks, mit Fortschritt und Restzeit. Die Kamera, die Moonraker oder OctoPrint eingerichtet haben, oder jede Adresse, die mit einem JPEG antwortet.",
+        "zh-Hans": "打印机的摄像头，打印时每隔几秒一张画面，并显示打印进度和剩余时间。使用 Moonraker 或 OctoPrint 中设置的摄像头，或任何返回 JPEG 的地址。",
+        "zh-Hant": "印表機的攝影機，列印時每隔幾秒一張畫面，並顯示列印進度和剩餘時間。使用 Moonraker 或 OctoPrint 中設定的攝影機，或任何回傳 JPEG 的位址。"
+      },
+      "icon": "webcam",
+      "category": "system",
+      "tags": [
+        "3d printer",
+        "webcam",
+        "camera",
+        "klipper",
+        "octoprint"
+      ],
+      "size": {
+        "min": {
+          "w": 160,
+          "h": 100
+        },
+        "preferred": {
+          "w": 480,
+          "h": 360
+        }
+      },
+      "chrome": "bare",
+      "sources": [
+        "3d-printer/status"
+      ],
+      "options": {
+        "default": {
+          "onlyWhilePrinting": true,
+          "showProgress": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "onlyWhilePrinting": {
+            "title": "Only while printing",
+            "description": "While a print goes on, and while a finished one waits to be taken off. Off: always, a picture a minute when idle.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Only while printing",
+                "es": "Solo mientras imprime",
+                "de": "Nur während des Drucks",
+                "zh-Hans": "仅在打印时",
+                "zh-Hant": "僅在列印時"
+              },
+              "help": {
+                "en": "While a print goes on, and while a finished one waits to be taken off. Off: always, a picture a minute when idle.",
+                "es": "Mientras haya una impresión en curso, y mientras una terminada espera a que la retires. Desactivado: siempre, una foto por minuto en reposo.",
+                "de": "Solange ein Druck läuft und solange ein fertiger darauf wartet, abgenommen zu werden. Aus: immer, im Leerlauf ein Bild pro Minute.",
+                "zh-Hans": "打印进行中，以及完成后等待取下模型时。关闭：始终显示，空闲时每分钟一张。",
+                "zh-Hant": "列印進行中，以及完成後等待取下模型時。關閉：一律顯示，閒置時每分鐘一張。"
+              }
+            },
+            "type": "boolean"
+          },
+          "showProgress": {
+            "title": "Show the progress",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show the progress",
+                "es": "Mostrar el progreso",
+                "de": "Fortschritt anzeigen",
+                "zh-Hans": "显示进度",
+                "zh-Hant": "顯示進度"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/camera.png",
+      "animated": false,
+      "urgent": false
+    }
+  ],
+  "sources": [
+    {
+      "type": "3d-printer/status",
+      "name": {
+        "en": "3D printer",
+        "es": "Impresora 3D",
+        "de": "3D-Drucker",
+        "zh-Hans": "3D 打印机",
+        "zh-Hant": "3D 印表機"
+      },
+      "description": {
+        "en": "A 3D printer on your network: Klipper (through Moonraker), OctoPrint or Bambu Lab in LAN mode. Add a profile for each printer.",
+        "es": "Una impresora 3D de tu red: Klipper (a través de Moonraker), OctoPrint o Bambu Lab en modo LAN. Añade un perfil por impresora.",
+        "de": "Ein 3D-Drucker in deinem Netz: Klipper (über Moonraker), OctoPrint oder Bambu Lab im LAN-Modus. Lege für jeden Drucker ein Profil an.",
+        "zh-Hans": "局域网中的一台 3D 打印机：Klipper（通过 Moonraker）、OctoPrint 或局域网模式的 Bambu Lab。每台打印机添加一个配置。",
+        "zh-Hant": "區域網路中的一台 3D 印表機：Klipper（透過 Moonraker）、OctoPrint 或區域網路模式的 Bambu Lab。每台印表機新增一個設定檔。"
+      },
+      "polled": true,
+      "intervalMs": 5000,
+      "profiles": true,
+      "options": {
+        "default": {
+          "kind": "moonraker",
+          "url": "",
+          "apiKey": "",
+          "serial": "",
+          "accessCode": "",
+          "name": "",
+          "camera": "",
+          "finishedMs": 1800000
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "kind": {
+            "title": "Printer software",
+            "default": "moonraker",
+            "x-ui": {
+              "label": {
+                "en": "Printer software",
+                "es": "Software de la impresora",
+                "de": "Drucker-Software",
+                "zh-Hans": "打印机软件",
+                "zh-Hant": "印表機軟體"
+              },
+              "labels": {
+                "moonraker": {
+                  "en": "Klipper (Moonraker: Mainsail, Fluidd)",
+                  "es": "Klipper (Moonraker: Mainsail, Fluidd)",
+                  "de": "Klipper (Moonraker: Mainsail, Fluidd)",
+                  "zh-Hans": "Klipper（Moonraker：Mainsail、Fluidd）",
+                  "zh-Hant": "Klipper（Moonraker：Mainsail、Fluidd）"
+                },
+                "octoprint": {
+                  "en": "OctoPrint",
+                  "es": "OctoPrint",
+                  "de": "OctoPrint",
+                  "zh-Hans": "OctoPrint",
+                  "zh-Hant": "OctoPrint"
+                },
+                "bambu": {
+                  "en": "Bambu Lab (LAN mode)",
+                  "es": "Bambu Lab (modo LAN)",
+                  "de": "Bambu Lab (LAN-Modus)",
+                  "zh-Hans": "Bambu Lab（局域网模式）",
+                  "zh-Hant": "Bambu Lab（區域網路模式）"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "moonraker",
+              "octoprint",
+              "bambu"
+            ]
+          },
+          "url": {
+            "title": "Address",
+            "description": "Where the printer answers on your network: the address of its web page (Mainsail, Fluidd, OctoPrint), or Moonraker's port (http://voron.local:7125). For Bambu Lab, the printer's IP address (on its screen, under Network).",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Address",
+                "es": "Dirección",
+                "de": "Adresse",
+                "zh-Hans": "地址",
+                "zh-Hant": "位址"
+              },
+              "help": {
+                "en": "Where the printer answers on your network: the address of its web page (Mainsail, Fluidd, OctoPrint), or Moonraker's port (http://voron.local:7125). For Bambu Lab, the printer's IP address (on its screen, under Network).",
+                "es": "Dónde responde la impresora en tu red: la dirección de su página web (Mainsail, Fluidd, OctoPrint), o el puerto de Moonraker (http://voron.local:7125). En Bambu Lab, la dirección IP de la impresora (en su pantalla, en Red).",
+                "de": "Wo der Drucker in deinem Netz antwortet: die Adresse seiner Weboberfläche (Mainsail, Fluidd, OctoPrint) oder der Port von Moonraker (http://voron.local:7125). Bei Bambu Lab die IP-Adresse des Druckers (auf seinem Display unter Netzwerk).",
+                "zh-Hans": "打印机在局域网中的地址：它的网页地址（Mainsail、Fluidd、OctoPrint），或 Moonraker 的端口（http://voron.local:7125）。Bambu Lab 填打印机的 IP 地址（在打印机屏幕的“网络”中）。",
+                "zh-Hant": "印表機在區域網路中的位址：它的網頁位址（Mainsail、Fluidd、OctoPrint），或 Moonraker 的連接埠（http://voron.local:7125）。Bambu Lab 請填印表機的 IP 位址（在印表機螢幕的「網路」中）。"
+              },
+              "placeholder": "http://voron.local"
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "apiKey": {
+            "title": "API key",
+            "description": "OctoPrint: make one in Settings → Application Keys (or use your user's). Klipper: only if Moonraker asks for one (this machine is not in its trusted clients). Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "API key",
+                "es": "Clave de la API",
+                "de": "API-Schlüssel",
+                "zh-Hans": "API 密钥",
+                "zh-Hant": "API 金鑰"
+              },
+              "help": {
+                "en": "OctoPrint: make one in Settings → Application Keys (or use your user's). Klipper: only if Moonraker asks for one (this machine is not in its trusted clients).",
+                "es": "OctoPrint: crea una en Ajustes → Application Keys (o usa la de tu usuario). Klipper: solo si Moonraker la pide (este equipo no está entre sus clientes de confianza).",
+                "de": "OctoPrint: unter Einstellungen → Application Keys anlegen (oder den deines Benutzers nehmen). Klipper: nur, wenn Moonraker einen verlangt (dieser Rechner steht nicht in seinen vertrauenswürdigen Clients).",
+                "zh-Hans": "OctoPrint：在“设置 → Application Keys”中创建一个（或使用你用户的密钥）。Klipper：仅当 Moonraker 要求时填写（本机不在它的受信任客户端中）。",
+                "zh-Hant": "OctoPrint：在「設定 → Application Keys」中建立一個（或使用你使用者的金鑰）。Klipper：僅在 Moonraker 要求時填寫（本機不在它的受信任用戶端中）。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "serial": {
+            "title": "Serial number (Bambu Lab)",
+            "description": "On the printer's screen (Settings → Device) or in Bambu Studio's device list. Only for Bambu Lab.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Serial number (Bambu Lab)",
+                "es": "Número de serie (Bambu Lab)",
+                "de": "Seriennummer (Bambu Lab)",
+                "zh-Hans": "序列号（Bambu Lab）",
+                "zh-Hant": "序號（Bambu Lab）"
+              },
+              "help": {
+                "en": "On the printer's screen (Settings → Device) or in Bambu Studio's device list. Only for Bambu Lab.",
+                "es": "En la pantalla de la impresora (Ajustes → Dispositivo) o en la lista de dispositivos de Bambu Studio. Solo para Bambu Lab.",
+                "de": "Auf dem Display des Druckers (Einstellungen → Gerät) oder in der Geräteliste von Bambu Studio. Nur für Bambu Lab.",
+                "zh-Hans": "在打印机屏幕（设置 → 设备）或 Bambu Studio 的设备列表中。仅用于 Bambu Lab。",
+                "zh-Hant": "在印表機螢幕（設定 → 裝置）或 Bambu Studio 的裝置清單中。僅用於 Bambu Lab。"
+              },
+              "placeholder": "01P00A000000000"
+            },
+            "type": "string"
+          },
+          "accessCode": {
+            "title": "Access code (Bambu Lab)",
+            "description": "The LAN access code on the printer's screen, under Network. The printer must be in LAN mode, and on recent firmware in Developer mode too. Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Access code (Bambu Lab)",
+                "es": "Código de acceso (Bambu Lab)",
+                "de": "Zugangscode (Bambu Lab)",
+                "zh-Hans": "访问码（Bambu Lab）",
+                "zh-Hant": "存取碼（Bambu Lab）"
+              },
+              "help": {
+                "en": "The LAN access code on the printer's screen, under Network. The printer must be in LAN mode, and on recent firmware in Developer mode too.",
+                "es": "El código de acceso LAN de la pantalla de la impresora, en Red. La impresora tiene que estar en modo LAN y, con firmware reciente, también en modo desarrollador.",
+                "de": "Der LAN-Zugangscode auf dem Display des Druckers unter Netzwerk. Der Drucker muss im LAN-Modus sein, bei neuer Firmware auch im Entwicklermodus.",
+                "zh-Hans": "打印机屏幕“网络”中的局域网访问码。打印机需开启局域网模式，较新的固件还需开启开发者模式。",
+                "zh-Hant": "印表機螢幕「網路」中的區域網路存取碼。印表機需開啟區域網路模式，較新的韌體還需開啟開發者模式。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "name": {
+            "title": "Name on the panel",
+            "description": "Empty: the printer's own name, or its address.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Name on the panel",
+                "es": "Nombre en el panel",
+                "de": "Name auf dem Panel",
+                "zh-Hans": "在副屏上的名称",
+                "zh-Hant": "在面板上的名稱"
+              },
+              "help": {
+                "en": "Empty: the printer's own name, or its address.",
+                "es": "Vacío: el nombre de la propia impresora, o su dirección.",
+                "de": "Leer: der eigene Name des Druckers oder seine Adresse.",
+                "zh-Hans": "留空：使用打印机自己的名称或地址。",
+                "zh-Hant": "留空：使用印表機自己的名稱或位址。"
+              },
+              "placeholder": "Voron"
+            },
+            "type": "string"
+          },
+          "camera": {
+            "title": "Camera snapshot address",
+            "description": "An address that answers with a JPEG picture. Empty: the printer's own webcam, as Moonraker or OctoPrint have it set up.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Camera snapshot address",
+                "es": "Dirección de la foto de la cámara",
+                "de": "Adresse des Kamerabilds",
+                "zh-Hans": "摄像头快照地址",
+                "zh-Hant": "攝影機快照位址"
+              },
+              "help": {
+                "en": "An address that answers with a JPEG picture. Empty: the printer's own webcam, as Moonraker or OctoPrint have it set up.",
+                "es": "Una dirección que responda con una foto JPEG. Vacío: la cámara de la propia impresora, como la tengan configurada Moonraker u OctoPrint.",
+                "de": "Eine Adresse, die mit einem JPEG-Bild antwortet. Leer: die eigene Webcam des Druckers, wie Moonraker oder OctoPrint sie eingerichtet haben.",
+                "zh-Hans": "一个返回 JPEG 图片的地址。留空：使用 Moonraker 或 OctoPrint 中设置的打印机摄像头。",
+                "zh-Hant": "一個回傳 JPEG 圖片的位址。留空：使用 Moonraker 或 OctoPrint 中設定的印表機攝影機。"
+              },
+              "advanced": true,
+              "placeholder": "http://voron.local/webcam/?action=snapshot"
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "finishedMs": {
+            "title": "Show a finished print for",
+            "description": "How long a print that has finished (or was cancelled, or failed) stays on the panel, asking for the part to be taken off. Then the printer counts as free.",
+            "default": 1800000,
+            "x-ui": {
+              "label": {
+                "en": "Show a finished print for",
+                "es": "Mostrar una impresión terminada durante",
+                "de": "Fertigen Druck anzeigen für",
+                "zh-Hans": "完成的打印显示时长",
+                "zh-Hant": "完成的列印顯示時間"
+              },
+              "help": {
+                "en": "How long a print that has finished (or was cancelled, or failed) stays on the panel, asking for the part to be taken off. Then the printer counts as free.",
+                "es": "Cuánto tiempo sigue en el panel una impresión terminada (o cancelada, o fallida), pidiendo que retires la pieza. Después la impresora cuenta como libre.",
+                "de": "Wie lange ein fertiger (abgebrochener oder fehlgeschlagener) Druck auf dem Panel bleibt und darum bittet, das Teil abzunehmen. Danach gilt der Drucker als frei.",
+                "zh-Hans": "打印完成（或取消、失败）后在副屏上保留多久，提醒你取下模型。之后打印机视为空闲。",
+                "zh-Hant": "列印完成（或取消、失敗）後在面板上保留多久，提醒你取下模型。之後印表機視為閒置。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400000
+          }
+        }
+      }
+    }
+  ],
+  "interludes": [],
+  "templates": [
+    {
+      "id": "printer",
+      "name": {
+        "en": "3D printer",
+        "es": "Impresora 3D",
+        "de": "3D-Drucker",
+        "zh-Hans": "3D 打印机",
+        "zh-Hant": "3D 印表機"
+      },
+      "icon": "printer",
+      "widgets": [
+        "3d-printer/job",
+        "3d-printer/camera"
+      ],
+      "layouts": [
+        "wide",
+        "square",
+        "tall"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-3d-printer/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-3d-printer#readme"
+  },
+  "resources": {
+    "memoryMb": 30,
+    "cpu": "low"
+  }
+}

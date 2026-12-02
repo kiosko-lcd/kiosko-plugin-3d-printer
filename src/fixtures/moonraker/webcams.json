@@ -1,0 +1,4 @@
+{
+ "status": 200,
+ "body": "{\"result\":{\"webcams\":[{\"name\":\"printer\",\"enabled\":true,\"icon\":\"mdiWebcam\",\"aspect_ratio\":\"4:3\",\"target_fps\":15,\"target_fps_idle\":5,\"location\":\"printer\",\"service\":\"mjpegstreamer\",\"stream_url\":\"/webcam/?action=stream\",\"snapshot_url\":\"http://localhost:8080/?action=snapshot\",\"flip_horizontal\":false,\"flip_vertical\":false,\"rotation\":0,\"source\":\"config\",\"extra_data\":{},\"uid\":\"2f90c718-b73e-504e-bb14-48d40ea78d50\"}]}}"
+}

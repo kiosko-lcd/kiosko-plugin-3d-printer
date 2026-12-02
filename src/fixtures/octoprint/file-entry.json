@@ -1,0 +1,4 @@
+{
+ "status": 200,
+ "body": "{\n  \"date\": 1796226579,\n  \"display\": \"gearbox_housing.gcode\",\n  \"name\": \"gearbox_housing.gcode\",\n  \"origin\": \"local\",\n  \"path\": \"gearbox_housing.gcode\",\n  \"refs\": {\n    \"download\": \"http://octopi.example/downloads/files/local/gearbox_housing.gcode\",\n    \"resource\": \"http://octopi.example/api/files/local/gearbox_housing.gcode\",\n    \"thumbnail\": \"http://octopi.example/downloads/thumbs/local/gearbox_housing.gcode?_cb=1796226579\",\n    \"thumbnail_300x300\": \"http://octopi.example/downloads/thumbs/local/gearbox_housing.gcode?size=300x300&_cb=1796226579\"\n  },\n  \"size\": 1087936,\n  \"statistics\": {\n    \"averagePrintTime\": {},\n    \"lastPrintTime\": {}\n  },\n  \"type\": \"machinecode\",\n  \"typePath\": [\n    \"machinecode\",\n    \"gcode\"\n  ],\n  \"user\": \"admin\"\n}\n"
+}
