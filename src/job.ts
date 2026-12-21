@@ -86,7 +86,8 @@ function wordsOf(ctx: Ctx, d: PrinterData) {
     phaseWord,
     status: [phaseWord, detail].filter(Boolean).join(' · '),
     // Under the bar: what to do, or the printer's words, or the temperatures.
-    foot: done ? ctx.t(TAKE_OFF) : (phase === 'failed' || phase === 'paused' || phase === 'error') && d.message ? d.message : '',
+    // An error with nothing printing has its words big already (in paint): not twice.
+    foot: done ? ctx.t(TAKE_OFF) : (phase === 'failed' || phase === 'paused' || (phase === 'error' && job)) && d.message ? d.message : '',
     // Else the temperatures, written as short as the width asks (temps.ts).
     temps: !done && !((phase === 'failed' || phase === 'paused' || phase === 'error') && d.message) && o.showTemps && !!(d.nozzle || d.bed),
     times: done ? (job?.elapsedMs ? [fill(ctx.t, TOOK, { d: fmt.duration(job.elapsedMs) })] : []) : isActive(phase) && left !== undefined ? [fill(ctx.t, LEFT, { d: fmt.duration(left, { round: 'up' }) }), fill(ctx.t, DONE_AT, { t: fmt.time(ctx.now + left) })] : [],
@@ -247,7 +248,10 @@ function paint(g: Graphics, ctx: Ctx, d: PrinterData): void {
     }
     if (keep.foot && footText) {
       const ff = { size: Math.max(MIN_PX, Math.round(s * 0.88)), family: theme.fonts.sans, color: done ? c.ok : phase === 'failed' || phase === 'error' ? c.alert : c.inkDim };
-      rows.push({ h: lineHeight(ctx, ff.size), draw: (y) => kit.drawTracked(g, kit.truncate(g, footText, info.w, ff), info.x, y + ff.size, ff) });
+      // The printer's words are why it stopped: on two lines rather than cut short.
+      const lines = done ? [kit.truncate(g, footText, info.w, ff)] : kit.wrapLines(g, footText, info.w, 2, ff);
+      const lh = lineHeight(ctx, ff.size);
+      rows.push({ h: lh * lines.length, draw: (y) => lines.forEach((l, i) => kit.drawTracked(g, l, info.x, y + i * lh + ff.size, ff)) });
     } else if (keep.foot && temps) {
       const ff = { size: Math.max(MIN_PX, Math.round(s * 0.88)), family: theme.fonts.sans, color: c.inkDim };
       rows.push({ h: lineHeight(ctx, ff.size), draw: (y) => void drawTemps(g, ctx, d.nozzle, d.bed, info.x, y + ff.size, info.w, ff) });
