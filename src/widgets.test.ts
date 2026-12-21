@@ -26,7 +26,10 @@ test('printing: its name, what it does and the layer, how far, how long left and
 
 test('in Spanish, and as a strip on a low bar', () => {
   const t = paint(job, demoStatus(now, 'es'), { locale: 'es', size: { w: 940, h: 440 } });
-  for (const s of ['Imprimiendo · Capa 143/231', 'Quedan 1 h 12', 'Boquilla 240/240 °C', 'Cama 80/80 °C']) assert.ok(t.includes(s), `${s} in ${t}`);
+  for (const s of ['Imprimiendo · Capa 143/231', 'Quedan 1 h 12']) assert.ok(t.includes(s), `${s} in ${t}`);
+  // The temperatures in Spanish words, with or without the targets: which one fits the width depends on the font (temps.ts).
+  assert.match(t, /Boquilla 240(\/240)? °C/);
+  assert.match(t, /Cama 80(\/80)? °C/);
   assert.match(t, /62\s?%/);
   const strip = paint(job, sample, { size: { w: 900, h: 110 } });
   assert.ok(strip.includes('gearbox_housing_PETG') && strip.includes('62%'), strip);
@@ -44,7 +47,10 @@ test('finished: take the part off, how long it took, when; it keeps its tile; a 
 
 test('failed and paused say why, in the colour of what needs the user, and keep their tile', () => {
   const failed = real({ phase: 'failed', message: 'Heater extruder not heating at expected rate', job: { name: 'gear', progress: 0.41, endedAt: now - 3 * MIN } });
-  assert.ok(paint(job, failed).includes('Heater extruder not heating'));
+  // The printer's words whole (on as many lines as they take), and once.
+  const words = paint(job, failed).split(' | ');
+  assert.equal(words.filter((l) => l.startsWith('Heater')).length, 1, words.join(' | '));
+  assert.ok(words.join(' ').includes('Heater extruder not heating at expected rate'), words.join(' | '));
   assert.equal(widgetState(job, 'urgent', { sources: { [STATUS]: failed } }), true);
   const paused = real({ phase: 'paused', message: 'Filament runout' });
   assert.ok(paint(job, paused).includes('Paused · Layer 143/231'));
@@ -64,9 +70,12 @@ test('free or off: nothing to show (the tile\'s other widgets go on), idle; not 
 });
 
 test('the printer in trouble with nothing printing: its words', () => {
-  const t = paint(job, real({ phase: 'error', message: 'MCU \'mcu\' shutdown: Timer too close', job: undefined }));
-  assert.ok(t.includes('Error'), t);
+  const lines = paint(job, real({ phase: 'error', message: 'MCU \'mcu\' shutdown: Timer too close', job: undefined })).split(' | ');
+  const t = lines.join(' ');
+  assert.ok(lines.includes('Error'), t);
+  // Wrapped where the font puts it; said once.
   assert.ok(t.includes("MCU 'mcu' shutdown: Timer too close"), t);
+  assert.equal(lines.filter((l) => l.startsWith('MCU')).length, 1, t);
 });
 
 test('camera: nothing to show without a camera or with nothing printing (by default); the strip of progress over the picture', () => {
