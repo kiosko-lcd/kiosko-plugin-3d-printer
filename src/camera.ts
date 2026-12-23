@@ -74,7 +74,9 @@ function strip(g: Graphics, ctx: Ctx, d: PrinterData): void {
   const lw = left ? kit.measureTracked(g, left, { ...f, family: theme.fonts.sans }) : 0;
   kit.drawTracked(g, kit.truncate(g, label, box.w - pad * 2 - (lw ? lw + pad : 0), f), box.x + pad, base, f);
   if (left && lw + pad * 3 < box.w * 0.7) kit.drawTracked(g, left, box.x + box.w - pad - lw, base, { ...f, family: theme.fonts.sans, color: 'rgba(244,241,234,0.85)' });
-  drawBar(g, ctx, { x: box.x + pad, y: box.y + box.h - pad * 0.7 - bh, w: box.w - pad * 2, h: bh }, done ? 1 : (job.progress ?? 0), phaseColor(ctx, d.phase));
+  // On the picture's own dark band, whatever the theme: e-ink's black would not show on it.
+  const color = theme.id.startsWith('ink') ? f.color : phaseColor(ctx, d.phase);
+  drawBar(g, ctx, { x: box.x + pad, y: box.y + box.h - pad * 0.7 - bh, w: box.w - pad * 2, h: bh }, done ? 1 : (job.progress ?? 0), color, 0, 'rgba(244,241,234,0.25)');
 }
 
 function render(g: Graphics, ctx: Ctx): void {
