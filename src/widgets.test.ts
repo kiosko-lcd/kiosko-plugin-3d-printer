@@ -149,3 +149,18 @@ test('the steps of the temperatures line, narrower and narrower: targets, reache
     assert.equal(steps.at(-1), '', 'nothing when not even the nozzle fits, rather than cut');
   }
 });
+
+test('camera: the bar of progress shows over the picture on every theme, e-ink too', () => {
+  for (const theme of ['midnight', 'paper', 'ink']) {
+    const r = renderWidget(camera, { now, size: { w: 480, h: 360 }, theme });
+    const px = r.canvas.getContext('2d').getImageData(0, 340, 480, 20).data;
+    // Along the bar's best row: the filled left (x 100) against the empty right (x 420).
+    let best = 0;
+    for (let y = 0; y < 20; y++) {
+      const at = (x: number) => { const i = (y * 480 + x) * 4; return [px[i]!, px[i + 1]!, px[i + 2]!]; };
+      const a = at(100), b = at(420);
+      best = Math.max(best, a.reduce((n, v, i) => n + Math.abs(v - b[i]!), 0));
+    }
+    assert.ok(best > 120, `${theme}: ${best}`);
+  }
+});

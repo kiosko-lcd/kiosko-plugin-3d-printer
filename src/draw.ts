@@ -70,7 +70,7 @@ export const heating = (t: Temp | undefined) => !!t && t.target > 0 && t.now < t
  * A progress bar: a track and the part done, rounded. `shine` (0..1, the
  * finishing animation) sweeps a light along it.
  */
-export function drawBar(g: Graphics, ctx: Ctx, box: Box, p: number, color: string, shine = 0): void {
+export function drawBar(g: Graphics, ctx: Ctx, box: Box, p: number, color: string, shine = 0, track?: string): void {
   const { kit, theme } = ctx;
   const r = box.h / 2;
   const round = (x: number, w: number) => {
@@ -78,7 +78,7 @@ export function drawBar(g: Graphics, ctx: Ctx, box: Box, p: number, color: strin
     g.roundRect(x, box.y, Math.max(w, Math.min(box.h, box.w)), box.h, r);
   };
   round(box.x, box.w);
-  g.fillStyle = theme.colors.surfaceEdge;
+  g.fillStyle = track ?? theme.colors.surfaceEdge;
   g.fill();
   const w = Math.round(box.w * clamp(p, 0, 1));
   if (w > 0) {
