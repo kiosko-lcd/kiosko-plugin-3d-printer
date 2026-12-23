@@ -9,7 +9,7 @@
     "zh-Hans": "3D 打印机",
     "zh-Hant": "3D 印表機"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": {
     "en": "Your 3D printer on the panel: the print going on with its model, progress, time left and when it will be done, the layer and the temperatures, and the webcam. A full-screen alert when a print fails, and a reminder to take the part off when it is done. Klipper (Moonraker: Mainsail, Fluidd), OctoPrint and Bambu Lab in LAN mode, on your network, no cloud.",
     "es": "Tu impresora 3D en el panel: la impresión en curso con su modelo, el progreso, cuánto queda y a qué hora termina, la capa y las temperaturas, y la cámara. Una alerta a pantalla completa si una impresión falla, y un aviso para retirar la pieza cuando termina. Klipper (Moonraker: Mainsail, Fluidd), OctoPrint y Bambu Lab en modo LAN, en tu red, sin nube.",

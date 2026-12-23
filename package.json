@@ -1,6 +1,6 @@
 {
   "name": "kiosko-plugin-3d-printer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Your 3D printer on the panel: the print going on with its model, progress, time left and when it will be done, the layer and the temperatures, and the webcam. A full-screen alert when a print fails, and a reminder to take the part off when it is done. Klipper (Moonraker: Mainsail, Fluidd), OctoPrint and Bambu Lab in LAN mode, on your network, no cloud.",
   "type": "module",
   "license": "MIT",
